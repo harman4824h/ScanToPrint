@@ -20,9 +20,9 @@ const VARIANT: Record<Variant, string> = {
   ghost: "text-frost/85 hover:bg-navy-hover hover:text-frost active:bg-navy-hover disabled:text-steel",
 };
 const SIZE: Record<Size, string> = {
-  sm: "min-h-9 px-3 text-sm gap-1.5 rounded-lg",
-  md: "min-h-11 px-4 text-sm gap-2 rounded-xl",
-  lg: "min-h-14 px-5 text-base gap-2.5 rounded-2xl",
+  sm: "min-h-9 px-4 text-sm gap-1.5 rounded-full",
+  md: "min-h-11 px-5 text-sm gap-2 rounded-full",
+  lg: "min-h-14 px-6 text-base gap-2.5 rounded-full",
 };
 
 export function Button({
@@ -59,7 +59,7 @@ export function IconButton({
       {...props}
       aria-label={label}
       title={label}
-      className={`grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl text-steel transition hover:bg-navy-hover hover:text-frost active:bg-navy-hover disabled:cursor-not-allowed disabled:opacity-40 ${className}`}
+      className={`grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full text-steel transition hover:bg-navy-hover hover:text-frost active:bg-navy-hover disabled:cursor-not-allowed disabled:opacity-40 ${className}`}
     >
       <Icon aria-hidden className="h-5 w-5" />
     </button>
@@ -69,7 +69,7 @@ export function IconButton({
 /* ------------------------------------------------------------------ surfaces */
 
 export function Card({ children, className = "", as: Tag = "div" }: { children: ReactNode; className?: string; as?: "div" | "section" | "article" }) {
-  return <Tag className={`rounded-2xl bg-ink p-5 ring-1 ring-line ${className}`}>{children}</Tag>;
+  return <Tag className={`rounded-[28px] bg-ink p-5 ring-1 ring-line ${className}`}>{children}</Tag>;
 }
 
 export function PageHeader({ title, description, actions, icon: Icon }: { title: string; description?: ReactNode; actions?: ReactNode; icon?: LucideIcon }) {
@@ -77,12 +77,12 @@ export function PageHeader({ title, description, actions, icon: Icon }: { title:
     <div className="flex flex-wrap items-end justify-between gap-4 animate-fade-in">
       <div className="flex min-w-0 items-center gap-3">
         {Icon && (
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ink text-gold ring-1 ring-gold/25">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold/15 text-gold ring-1 ring-gold/30">
             <Icon aria-hidden className="h-5 w-5" />
           </span>
         )}
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight">{title}</h1>
           {description && <p className="mt-0.5 text-sm text-steel">{description}</p>}
         </div>
       </div>
@@ -93,8 +93,8 @@ export function PageHeader({ title, description, actions, icon: Icon }: { title:
 
 export function EmptyState({ icon: Icon, title, children, action }: { icon: LucideIcon; title: string; children?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center rounded-3xl border border-dashed border-line-strong bg-ink px-6 py-14 text-center animate-fade-in">
-      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-ink text-gold ring-1 ring-gold/25">
+    <div className="flex flex-col items-center rounded-[28px] border border-dashed border-line-strong bg-ink px-6 py-14 text-center animate-fade-in">
+      <span className="grid h-14 w-14 place-items-center rounded-full bg-gold/15 text-gold ring-1 ring-gold/30">
         <Icon aria-hidden className="h-6 w-6" />
       </span>
       <h2 className="mt-4 text-lg font-semibold">{title}</h2>
@@ -127,14 +127,14 @@ export function Field({ label, hint, error, required, children, className = "" }
 }
 
 const FIELD =
-  "w-full min-w-0 rounded-xl border border-line-strong bg-midnight px-3.5 text-base text-frost outline-none transition placeholder:text-steel/70 hover:border-gold/40 focus:border-gold aria-[invalid=true]:border-danger disabled:opacity-60";
+  "w-full min-w-0 border border-line-strong bg-midnight px-4 text-base text-frost outline-none transition placeholder:text-steel/70 hover:border-gold/40 focus:border-gold aria-[invalid=true]:border-danger disabled:opacity-60";
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={`${FIELD} min-h-11 py-2.5 ${props.className ?? ""}`} />;
+  return <input {...props} className={`${FIELD} min-h-11 rounded-full py-2.5 ${props.className ?? ""}`} />;
 }
 
 export function Textarea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea {...props} className={`${FIELD} min-h-24 py-3 ${props.className ?? ""}`} />;
+  return <textarea {...props} className={`${FIELD} min-h-24 rounded-2xl py-3 ${props.className ?? ""}`} />;
 }
 
 /** Radio group styled as a segmented control. Disabled options stay visible with a reason. */
@@ -155,13 +155,13 @@ export function Segmented<T extends string>({
   return (
     <fieldset className={className}>
       <legend className="mb-1.5 text-xs font-medium uppercase tracking-wider text-steel">{label}</legend>
-      <div className="grid auto-cols-fr grid-flow-col gap-1 rounded-xl bg-midnight p-1 ring-1 ring-inset ring-line">
+      <div className="grid auto-cols-fr grid-flow-col gap-1 rounded-full bg-midnight p-1 ring-1 ring-inset ring-line">
         {options.map((o) => {
           const on = o.value === value;
           return (
             <label
               key={o.value}
-              className={`relative flex min-h-10 items-center justify-center gap-1.5 rounded-lg px-2 text-sm font-medium transition ${
+              className={`relative flex min-h-10 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium transition ${
                 o.disabled
                   ? "cursor-not-allowed text-steel/50"
                   : on
@@ -191,7 +191,7 @@ export function Stepper({ label, value, min = 1, max = 100, onChange }: { label:
   return (
     <div>
       <div className="mb-1.5 text-xs font-medium uppercase tracking-wider text-steel">{label}</div>
-      <div className="flex items-center rounded-xl bg-midnight ring-1 ring-inset ring-line">
+      <div className="flex items-center rounded-full bg-midnight ring-1 ring-inset ring-line">
         <IconButton icon={Minus} label={`Fewer ${label.toLowerCase()}`} disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))} />
         <output aria-live="polite" className="flex-1 text-center text-base font-semibold tabular-nums">{value}</output>
         <IconButton icon={Plus} label={`More ${label.toLowerCase()}`} disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))} />
@@ -226,7 +226,7 @@ export function Switch({ label, description, checked, onChange }: { label: strin
 export function ErrorText({ error }: { error?: string | null }) {
   if (!error) return null;
   return (
-    <p role="alert" className="flex items-start gap-2 rounded-xl bg-danger/10 px-3.5 py-2.5 text-sm text-danger ring-1 ring-danger/30 animate-fade-in">
+    <p role="alert" className="flex items-start gap-2 rounded-2xl bg-danger/10 px-4 py-2.5 text-sm text-danger ring-1 ring-danger/30 animate-fade-in">
       <AlertCircle aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
       <span>{error}</span>
     </p>
@@ -235,7 +235,7 @@ export function ErrorText({ error }: { error?: string | null }) {
 
 export function Notice({ icon: Icon, children, className = "" }: { icon: LucideIcon; children: ReactNode; className?: string }) {
   return (
-    <div className={`flex items-start gap-3 rounded-xl bg-midnight px-4 py-3 text-sm text-gold-soft ring-1 ring-gold/25 ${className}`}>
+    <div className={`flex items-start gap-3 rounded-2xl bg-midnight px-4 py-3 text-sm text-frost/85 ring-1 ring-gold/25 ${className}`}>
       <Icon aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
       <div className="min-w-0">{children}</div>
     </div>
@@ -249,15 +249,15 @@ export function Spinner({ className = "h-5 w-5", label = "Loading" }: { classNam
 type Tone = "slate" | "green" | "amber" | "red" | "blue" | "teal";
 const TONE: Record<Tone, string> = {
   slate: "bg-frost/8 text-steel ring-line",
-  green: "bg-gold text-midnight ring-gold",
+  green: "bg-mint/15 text-mint ring-mint/40",
   amber: "bg-gold/12 text-gold ring-gold/40",
   red: "bg-danger/12 text-danger ring-danger/40",
-  blue: "bg-cobalt/40 text-frost ring-cobalt",
+  blue: "bg-cobalt/30 text-frost ring-cobalt/60",
   teal: "bg-gold/12 text-gold-soft ring-gold/30",
 };
 const DOT: Record<Tone, string> = {
   slate: "bg-steel",
-  green: "bg-midnight",
+  green: "bg-mint",
   amber: "bg-gold",
   red: "bg-danger",
   blue: "bg-frost",
@@ -276,7 +276,7 @@ export function Badge({ children, tone = "slate", dot = true }: { children: Reac
 /** Small neutral chip for print settings (e.g. "Colour", "2 copies"). */
 export function Chip({ icon: Icon, children, accent }: { icon?: LucideIcon; children: ReactNode; accent?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${accent ? "bg-gold/12 text-gold ring-gold/30" : "bg-midnight text-frost/85 ring-line"}`}>
+    <span className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${accent ? "bg-gold/12 text-gold ring-gold/30" : "bg-midnight text-frost/85 ring-line"}`}>
       {Icon && <Icon aria-hidden className="h-3 w-3" />}
       {children}
     </span>
@@ -349,12 +349,12 @@ export function Sheet({
         aria-labelledby={titleId}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className={`flex max-h-[94dvh] w-full flex-col rounded-t-3xl bg-ink shadow-2xl shadow-black/60 ring-1 ring-line outline-none animate-sheet-up sm:rounded-3xl ${wide ? "sm:max-w-2xl" : "sm:max-w-lg"}`}
+        className={`flex max-h-[94dvh] w-full flex-col rounded-t-[32px] bg-ink shadow-2xl shadow-black/60 ring-1 ring-line-strong outline-none animate-sheet-up sm:rounded-[32px] ${wide ? "sm:max-w-2xl" : "sm:max-w-lg"}`}
       >
         <div aria-hidden className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-line-strong sm:hidden" />
         <header className="flex items-start gap-3 px-5 pb-3 pt-3 sm:pt-5">
           <div className="min-w-0 flex-1">
-            <h2 id={titleId} className="text-lg font-bold tracking-tight">{title}</h2>
+            <h2 id={titleId} className="text-xl font-bold tracking-tight">{title}</h2>
             {subtitle && <div className="mt-0.5 text-sm text-steel">{subtitle}</div>}
           </div>
           <IconButton icon={X} label="Close" onClick={onClose} className="-mr-2 -mt-1" />
@@ -368,14 +368,15 @@ export function Sheet({
 
 /* ------------------------------------------------------------------ brand + misc */
 
-/** Brand mark: a navy orb with a gold ring and a gold printer glyph. */
+/** Brand mark: a soft gradient orb (ember → lavender → blue) with a dark printer glyph. */
 export function Logo({ className = "h-10 w-10" }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-grid shrink-0 place-items-center rounded-full ring-1 ring-gold/40 bg-ink ${className}`}
+      className={`inline-grid shrink-0 place-items-center rounded-full shadow-lg shadow-black/30 ring-1 ring-white/30 ${className}`}
+      style={{ background: "radial-gradient(circle at 30% 24%, #ffd9a8 0%, #d7b8ff 38%, #8f7bff 68%, #4f6df5 100%)" }}
     >
-      <svg viewBox="0 0 24 24" className="h-1/2 w-1/2 text-gold" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 24 24" className="h-1/2 w-1/2 text-midnight" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M7 9V3h10v6" />
         <rect x="3" y="9" width="18" height="8" rx="2" />
         <path d="M7 14h10v7H7z" />

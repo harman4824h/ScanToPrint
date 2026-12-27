@@ -3,24 +3,26 @@
 @import "@fontsource-variable/dm-sans";
 
 /*
- * Royal Navy & Gold design tokens. Use these, never raw Tailwind colours.
- * Rules live in CONTRIBUTING.md ("Design").
+ * "Chhaap" theme — dark liquid-glass look.
+ * Deep plum-black page with soft warm/cool glows, raised panels with thin light rings,
+ * pill buttons and chips, lavender accent. Use these tokens, never raw Tailwind colours.
  */
 @theme {
   --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --color-midnight: #0b1426; /* main page background */
-  --color-ink: #16233d; /* cards, panels, form fields */
-  --color-deep: #070e1c; /* deepest areas: sidebar, overlays, loading */
-  --color-frost: #eef0f5; /* main text and headings */
-  --color-steel: #8a94a8; /* secondary text, labels, captions */
-  --color-gold: #d4af6a; /* accent: buttons, links, highlights, logo */
-  --color-gold-soft: #e6cc97; /* gold on hover */
-  --color-cobalt: #365496; /* "info" badge fill only, never text */
-  --color-danger: #e0796b; /* errors and invalid fields */
-  --color-navy-hover: #1c2c4b; /* hover colour for navy cards */
-  --color-line: rgba(238, 240, 245, 0.12); /* thin dividers and borders */
-  --color-line-strong: rgba(238, 240, 245, 0.24); /* stronger and hovered borders */
+  --color-midnight: #0b0912; /* main page background */
+  --color-ink: #191624; /* cards, panels, form fields */
+  --color-deep: #0e0c16; /* deepest areas: sidebar, overlays, loading */
+  --color-frost: #f5f2fc; /* main text and headings */
+  --color-steel: #a8a1bc; /* secondary text, labels, captions */
+  --color-gold: #b69aff; /* accent: buttons, links, highlights, logo */
+  --color-gold-soft: #d3c2ff; /* accent on hover */
+  --color-cobalt: #5b7cf0; /* "info" badge fill only, never text */
+  --color-mint: #5ee0a6; /* success: paid, ready, done */
+  --color-danger: #ff8a7d; /* errors and invalid fields */
+  --color-navy-hover: #272236; /* hover colour for raised cards */
+  --color-line: rgba(255, 255, 255, 0.09); /* thin dividers and borders */
+  --color-line-strong: rgba(255, 255, 255, 0.22); /* stronger and hovered borders */
 
   /* Motion: short, eased, and switched off for reduced-motion users (below). */
   --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -66,7 +68,16 @@ body,
 }
 
 body {
+  min-height: 100dvh;
+  /* Soft colour glows behind the panels: warm ember, cool blue, violet and teal. */
   background-color: var(--color-midnight);
+  background-image:
+    radial-gradient(52% 42% at 8% 0%, rgba(226, 122, 62, 0.32), transparent 70%),
+    radial-gradient(46% 42% at 96% 6%, rgba(84, 120, 255, 0.34), transparent 70%),
+    radial-gradient(52% 46% at 84% 98%, rgba(158, 108, 255, 0.28), transparent 72%),
+    radial-gradient(44% 40% at 8% 94%, rgba(52, 190, 170, 0.2), transparent 72%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--color-frost);
   font-family: var(--font-sans);
   font-feature-settings: "ss01", "cv11";
@@ -74,14 +85,14 @@ body {
 }
 
 ::selection {
-  background: rgba(212, 175, 106, 0.35);
+  background: rgba(182, 154, 255, 0.35);
 }
 
 /* Visible keyboard focus everywhere (never removed without a replacement).
-   Text fields show focus with their own gold border instead (see FIELD in ui.tsx),
+   Text fields show focus with their own accent border instead (see FIELD in ui.tsx),
    so they never get a second outline around the border. */
 :focus-visible {
-  outline: 2px solid rgba(212, 175, 106, 0.7);
+  outline: 2px solid rgba(182, 154, 255, 0.75);
   outline-offset: 2px;
 }
 input:focus-visible,
@@ -107,7 +118,7 @@ input:-webkit-autofill {
   }
 }
 
-/* Paper is white: print dark text on it and drop the navy backgrounds. */
+/* Paper is white: print dark text on it and drop the dark backgrounds. */
 @media print {
   :root {
     color-scheme: light;

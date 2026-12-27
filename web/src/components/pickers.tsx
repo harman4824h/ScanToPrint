@@ -8,8 +8,8 @@ import { createPortal } from "react-dom";
 import { Calendar, Check, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 const TRIGGER =
-  "relative flex min-h-11 w-full min-w-0 cursor-pointer items-center rounded-xl border border-line-strong bg-midnight py-2.5 pl-3.5 pr-11 text-left text-base text-frost outline-none transition hover:border-gold/40 focus-visible:border-gold aria-expanded:border-gold disabled:cursor-not-allowed disabled:opacity-60";
-const MENU = "fixed z-[60] overflow-auto rounded-xl bg-ink p-1.5 shadow-xl shadow-black/50 ring-1 ring-line-strong animate-fade-in";
+  "relative flex min-h-11 w-full min-w-0 cursor-pointer items-center rounded-full border border-line-strong bg-midnight py-2.5 pl-4 pr-11 text-left text-base text-frost outline-none transition hover:border-gold/40 focus-visible:border-gold aria-expanded:border-gold disabled:cursor-not-allowed disabled:opacity-60";
+const MENU = "fixed z-[60] overflow-auto rounded-2xl bg-ink p-1.5 shadow-xl shadow-black/50 ring-1 ring-line-strong animate-fade-in";
 
 /** Places a fixed-position menu under (or, if there's no room, above) its trigger, and keeps it there. */
 function useAnchored(open: boolean, anchor: RefObject<HTMLElement | null>, menu: RefObject<HTMLElement | null>, onClose: () => void, matchWidth: boolean) {
@@ -198,7 +198,7 @@ export function Select<T extends string>({
                     pick(i);
                     button.current?.focus();
                   }}
-                  className={`flex min-h-10 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm ${i === active ? "bg-navy-hover" : ""} ${on ? "text-gold" : "text-frost/90"}`}
+                  className={`flex min-h-10 cursor-pointer items-center gap-3 rounded-full px-3.5 py-2 text-sm ${i === active ? "bg-navy-hover" : ""} ${on ? "text-gold" : "text-frost/90"}`}
                 >
                   <span className="min-w-0 flex-1">
                     <span className={`block truncate ${on ? "font-semibold" : ""}`}>{o.label}</span>

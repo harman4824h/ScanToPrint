@@ -90,13 +90,13 @@ function Shell() {
     .toUpperCase();
 
   return (
-    <div className="flex min-h-dvh flex-col md:flex-row">
-      {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-deep print:hidden md:flex">
+    <div className="flex min-h-dvh flex-col md:flex-row md:gap-3 md:p-3">
+      {/* Desktop sidebar: a floating rounded glass panel */}
+      <aside className="sticky top-3 hidden h-[calc(100dvh-1.5rem)] w-64 shrink-0 flex-col overflow-hidden rounded-[28px] bg-deep ring-1 ring-line print:hidden md:flex">
         <div className="flex items-center gap-3 px-5 py-6">
-          <Logo className="h-10 w-10" />
+          <Logo className="h-11 w-11" />
           <div>
-            <div className="text-base font-bold tracking-tight">ScanToPrint</div>
+            <div className="text-lg font-extrabold tracking-tight">Chhaap</div>
             <div className="text-xs text-steel">Shop dashboard</div>
           </div>
         </div>
@@ -107,8 +107,8 @@ function Shell() {
               to={l.to}
               end={l.end}
               className={({ isActive }) =>
-                `group relative flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition ${
-                  isActive ? "bg-navy-hover text-frost" : "text-frost/70 hover:bg-ink hover:text-frost"
+                `group relative flex min-h-11 items-center gap-3 rounded-full px-4 text-sm font-medium transition ${
+                  isActive ? "bg-navy-hover text-frost ring-1 ring-line" : "text-frost/70 hover:bg-ink hover:text-frost"
                 }`
               }
             >
@@ -121,8 +121,8 @@ function Shell() {
             </NavLink>
           ))}
         </nav>
-        <div className="m-3 flex items-center gap-3 rounded-2xl bg-ink p-3 ring-1 ring-line">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold/15 text-sm font-bold text-gold ring-1 ring-gold/30">{initials}</span>
+        <div className="m-3 flex items-center gap-3 rounded-[22px] bg-ink p-3 ring-1 ring-line">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold/20 text-sm font-bold text-gold ring-1 ring-gold/40">{initials}</span>
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-medium">{user.name}</div>
             <div className="text-xs capitalize text-steel">{user.role}</div>
@@ -137,7 +137,7 @@ function Shell() {
         <div className="flex items-center gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2">
           <Logo className="h-9 w-9" />
           <div className="min-w-0 flex-1">
-            <div className="truncate font-bold">ScanToPrint</div>
+            <div className="truncate font-extrabold tracking-tight">Chhaap</div>
             <div className="text-[11px] tabular-nums text-steel">Version {__APP_VERSION__}</div>
           </div>
           <IconButton icon={LogOut} label="Log out" onClick={logout} />

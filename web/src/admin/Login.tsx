@@ -56,12 +56,13 @@ export function AuthLayout({ title, subtitle, children, wide }: { title: string;
       <div className={`w-full ${wide ? "max-w-md" : "max-w-sm"} animate-rise`}>
         <div className="mb-6 flex flex-col items-center text-center">
           <Logo className="h-16 w-16" />
-          <div className="mt-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-gold">ScanToPrint</div>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight">{title}</h1>
+          <div className="mt-4 text-xs font-semibold uppercase tracking-[0.32em] text-gold">Chhaap</div>
+          <p className="mt-1 text-sm text-steel">Scan · Upload · Print</p>
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight">{title}</h1>
           <p className="mt-1 text-sm text-steel">{subtitle}</p>
         </div>
-        <div className="rounded-3xl bg-ink p-6 shadow-2xl shadow-black/40 ring-1 ring-line">{children}</div>
-        <p className="mt-4 text-center text-xs tabular-nums text-steel">ScanToPrint version {__APP_VERSION__}</p>
+        <div className="rounded-[32px] bg-ink p-6 shadow-2xl shadow-black/50 ring-1 ring-line sm:p-7">{children}</div>
+        <p className="mt-4 text-center text-xs tabular-nums text-steel">Chhaap version {__APP_VERSION__}</p>
       </div>
     </div>
   );
