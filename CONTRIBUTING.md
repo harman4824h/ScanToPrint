@@ -59,29 +59,31 @@ These keep auto-updates safe for every shop running ScanToPrint:
 - New settings go in `crates/core/src/settings.rs` with a default value, so no migration is needed.
 - Customer endpoints must always check the job token (`authorize` in `http/customer.rs`).
 
-## Design: Royal Navy & Gold
+## Design: liquid glass (light)
 
-The UI uses one dark palette, defined as Tailwind tokens in `web/src/index.css`. Use these token classes (for example `bg-ink`, `text-steel`, `border-line`), not raw Tailwind colours such as `slate-*` or `red-*`.
+The UI uses one light glass palette, defined as Tailwind tokens in `web/src/index.css`. Use these token classes (for example `bg-ink`, `text-steel`, `border-line`), not raw Tailwind colours such as `slate-*` or `red-*`. The wallpaper is blue-sky to sunset; frosted white panels sit on top of it.
 
-| Token | Hex | Use |
+| Token | Value | Use |
 |---|---|---|
-| `midnight` | `#0B1426` | Main page background |
-| `ink` | `#16233D` | Cards, panels, form fields |
-| `deep` | `#070E1C` | Deepest areas: sidebar, overlays, loading |
-| `frost` | `#EEF0F5` | Main text and headings (`frost/80` for body text) |
-| `steel` | `#8A94A8` | Secondary text, labels, captions |
-| `gold` | `#D4AF6A` | Accent: primary buttons, links, highlights, logo |
-| `gold-soft` | `#E6CC97` | Gold on hover |
-| `cobalt` | `#365496` | "Info" badge fill only, never text |
-| `danger` | `#E0796B` | Errors and invalid fields |
-| `navy-hover` | `#1C2C4B` | Hover colour for navy cards |
-| `line` / `line-strong` | frost at 12% / 24% | Dividers and borders |
+| `midnight` | rgba(118,130,160,0.16) | Recessed glass: tracks, chips, inner boxes |
+| `ink` | rgba(255,255,255,0.62) | Glass cards, panels, menus (frosted, blurred) |
+| `deep` | rgba(255,255,255,0.42) | Sidebar and lighter glass |
+| `field` | rgba(255,255,255,0.5) | Text fields and pickers |
+| `shade` | rgba(16,22,40,0.32) | Dim behind sheets and dialogs |
+| `frost` | `#17171f` | Main text and headings |
+| `steel` | `#565a6b` | Secondary text, labels, captions |
+| `gold` | `#0b74f0` | Accent: primary buttons, links, highlights, logo |
+| `gold-soft` | `#2a86f7` | Accent on hover |
+| `cobalt` | `#2f7bf6` | "Info" badge fill only, never text |
+| `mint` | `#1aa34a` | Success: paid, ready, done, switches |
+| `danger` | `#e0352c` | Errors and invalid fields |
+| `navy-hover` | rgba(255,255,255,0.82) | Hover and selected glass |
+| `line` / `line-strong` | rgba(20,24,40,0.1 / 0.22) | Dividers and borders |
 
-- Text on a gold background is `text-midnight`, never white.
-- **No glow effects:** no coloured shadows, blurred light spots, pulsing rings or gradient backgrounds. Use flat fills and one thin border/ring.
-- For gold rings and borders, use gold at 25–50% opacity (`ring-gold/25`). Avoid gold-tinted *fills* on navy, because they look muddy; use `bg-midnight/60` with a gold ring instead.
+- Text on a gold (blue) background is white.
+- **Glass surfaces.** Cards, panels, fields and bars use the frosted tokens (`bg-ink`, `bg-deep`, `bg-field`) with `backdrop-blur`. They are translucent on purpose, so the wallpaper shows through. Large blurred panels can show green-grey patches on some Windows graphics drivers; if that happens, make the panels more solid.
+- For accent rings and borders, use gold at 25–50% opacity (`ring-gold/25`).
 - **Use the full width.** Staff pages fill the space beside the sidebar; don't cap a page with `max-w-*`. On wide screens, put sections side by side (`xl:grid-cols-2`) instead.
-- **Solid surfaces.** Cards, panels, fields and bars use solid token colours (`bg-ink`, `bg-midnight`, `bg-deep`), never see-through ones like `bg-ink/80`, and no `backdrop-blur`. On some Windows graphics drivers, WebView2 draws large see-through layers as green-grey patches. The only exception is the dimmed backdrop behind a pop-up.
 - **One stroke per element.** Text fields show focus by turning their own border gold; don't add a ring or outline on top.
 - The printed QR poster must stay black on white (`print:` classes), so it doesn't waste toner.
 - **Type:** DM Sans, bundled via `@fontsource-variable/dm-sans`. Don't load fonts from the internet; shops may be offline, and the CSP blocks it. Use `tabular-nums` for job codes, prices and counts.

@@ -116,7 +116,7 @@ npm run web:dev                                  # optional: UI hot reload on :5
 
 Works on macOS, Linux and Windows. Outside Windows, printing goes to a mock printer. See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the project layout, checks and rules.
 
-The look lives in `web/src/index.css` (colour tokens, wallpaper, glass blur) and `web/src/components/ui.tsx` (buttons, cards, fields, switches, sheet, logo). Use the tokens (`bg-ink`, `text-frost`, `text-gold`, `bg-gold`, `bg-field`, `bg-midnight`…) and not raw Tailwind colours. The logo mark is `web/src/assets/chhaap-mark.svg`, the browser tab icon is `web/public/favicon.svg`, and the app icon source is `src-tauri/app-icon.svg` (make the icon files with `npm run tauri icon src-tauri/app-icon.svg`).
+The look lives in `web/src/index.css` (colour tokens, wallpaper, glass blur) and `web/src/components/ui.tsx` (buttons, cards, fields, switches, sheet, logo). Use the tokens (`bg-ink`, `text-frost`, `text-gold`, `bg-gold`, `bg-field`, `bg-midnight`…) and not raw Tailwind colours. The logo mark is `web/src/assets/qr-print-mark.svg`, the browser tab icon is `web/public/favicon.svg`, and the app icon source is `src-tauri/app-icon.svg` (make the icon files with `npm run tauri icon src-tauri/app-icon.svg`).
 
 ## Build and publish the installer (this fork)
 

@@ -5,7 +5,7 @@ import {
 import {
   AlertCircle, Check, File, FileImage, FileSpreadsheet, FileText, Loader2, Minus, Plus, Presentation, X, type LucideIcon,
 } from "lucide-react";
-import markUrl from "../assets/chhaap-mark.svg";
+import markUrl from "../assets/qr-print-mark.svg";
 
 /* ------------------------------------------------------------------ buttons */
 

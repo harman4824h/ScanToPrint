@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "ScanToPrint desktop app for the shop PC"
+description = "QR-print desktop app for the shop PC"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

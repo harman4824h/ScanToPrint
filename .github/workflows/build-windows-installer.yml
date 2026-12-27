@@ -36,6 +36,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: chhaap-windows-installer
+          name: qr-print-windows-installer
           path: target/release/bundle/nsis/*-setup.exe
           if-no-files-found: error

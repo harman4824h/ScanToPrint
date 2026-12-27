@@ -258,7 +258,7 @@ async fn send_to_printer(
             Ok(())
         }
         Backend::Missing => {
-            anyhow::bail!("The print component (SumatraPDF) is missing. Reinstall ScanToPrint.")
+            anyhow::bail!("The print component (SumatraPDF) is missing. Reinstall QR-print.")
         }
     }
 }

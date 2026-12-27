@@ -1,10 +1,10 @@
 # Security policy
 
-ScanToPrint runs on a shop's PC and receives files from members of the public, so we take security reports seriously.
+QR-print runs on a shop's PC and receives files from members of the public, so we take security reports seriously.
 
 ## Supported versions
 
-Only the **latest release** gets security fixes. Installed copies update themselves, so a fix reaches shops as soon as a new release is published.
+Only the **latest release** gets security fixes. This fork has no automatic updates: to get a fix, download the newer installer from the releases page and run it on the shop PC.
 
 ## Reporting a vulnerability
 

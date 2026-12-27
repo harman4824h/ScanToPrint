@@ -51,9 +51,9 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: ScanToPrint ${{ github.ref_name }}
+          releaseName: QR-print ${{ github.ref_name }}
           releaseBody: |
-            Download **ScanToPrint_*_x64-setup.exe** below and run it on the shop PC.
+            Download **QR-print_*_x64-setup.exe** below and run it on the shop PC.
             Already installed? The app updates itself — no download needed.
           releaseDraft: false
           prerelease: false
