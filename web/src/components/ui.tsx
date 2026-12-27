@@ -13,11 +13,11 @@ type Size = "sm" | "md" | "lg";
 
 const VARIANT: Record<Variant, string> = {
   primary:
-    "bg-gold text-midnight hover:bg-gold-soft active:bg-gold disabled:bg-navy-hover disabled:text-steel",
+    "bg-gold text-white shadow-lg shadow-gold/25 hover:bg-gold-soft active:bg-gold disabled:bg-navy-hover disabled:text-steel disabled:shadow-none",
   secondary:
     "bg-ink text-frost ring-1 ring-inset ring-line-strong hover:bg-navy-hover hover:ring-gold/40 active:bg-navy-hover disabled:text-steel disabled:ring-line",
   danger: "bg-danger/10 text-danger ring-1 ring-inset ring-danger/40 hover:bg-danger/20 active:bg-danger/25 disabled:opacity-50",
-  ghost: "text-frost/85 hover:bg-navy-hover hover:text-frost active:bg-navy-hover disabled:text-steel",
+  ghost: "text-gold hover:bg-midnight active:bg-midnight disabled:text-steel",
 };
 const SIZE: Record<Size, string> = {
   sm: "min-h-9 px-4 text-sm gap-1.5 rounded-full",
@@ -59,7 +59,7 @@ export function IconButton({
       {...props}
       aria-label={label}
       title={label}
-      className={`grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full text-steel transition hover:bg-navy-hover hover:text-frost active:bg-navy-hover disabled:cursor-not-allowed disabled:opacity-40 ${className}`}
+      className={`grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full text-steel transition hover:bg-midnight hover:text-frost active:bg-midnight disabled:cursor-not-allowed disabled:opacity-40 ${className}`}
     >
       <Icon aria-hidden className="h-5 w-5" />
     </button>
@@ -127,7 +127,7 @@ export function Field({ label, hint, error, required, children, className = "" }
 }
 
 const FIELD =
-  "w-full min-w-0 border border-line-strong bg-midnight px-4 text-base text-frost outline-none transition placeholder:text-steel/70 hover:border-gold/40 focus:border-gold aria-[invalid=true]:border-danger disabled:opacity-60";
+  "w-full min-w-0 rounded-full border border-line-strong bg-field px-4 text-base text-frost shadow-[inset_0_1px_2px_rgba(20,30,60,0.08)] outline-none transition placeholder:text-steel/70 hover:border-gold/50 focus:border-gold aria-[invalid=true]:border-danger disabled:opacity-60";
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${FIELD} min-h-11 rounded-full py-2.5 ${props.className ?? ""}`} />;
@@ -165,7 +165,7 @@ export function Segmented<T extends string>({
                 o.disabled
                   ? "cursor-not-allowed text-steel/50"
                   : on
-                    ? "cursor-pointer bg-gold text-midnight"
+                    ? "cursor-pointer bg-white text-frost shadow-sm"
                     : "cursor-pointer text-frost/80 hover:bg-navy-hover hover:text-frost"
               } has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gold/70`}
             >
@@ -214,8 +214,8 @@ export function Switch({ label, description, checked, onChange }: { label: strin
         <span className="block text-sm font-medium">{label}</span>
         {description && <span className="block text-xs text-steel">{description}</span>}
       </span>
-      <span className={`relative inline-flex h-6 w-11 shrink-0 rounded-full transition ${checked ? "bg-gold" : "bg-line-strong"}`}>
-        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-frost shadow transition-[left] ${checked ? "left-[22px]" : "left-0.5"}`} />
+      <span className={`relative inline-flex h-6 w-11 shrink-0 rounded-full transition ${checked ? "bg-mint" : "bg-frost/20"}`}>
+        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-[left] ${checked ? "left-[22px]" : "left-0.5"}`} />
       </span>
     </button>
   );
@@ -341,7 +341,7 @@ export function Sheet({
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-deep/85 animate-fade-in sm:items-center sm:p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-shade backdrop-blur-md animate-fade-in sm:items-center sm:p-4" onClick={onClose}>
       <div
         ref={ref}
         role="dialog"
@@ -349,7 +349,7 @@ export function Sheet({
         aria-labelledby={titleId}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className={`flex max-h-[94dvh] w-full flex-col rounded-t-[32px] bg-ink shadow-2xl shadow-black/60 ring-1 ring-line-strong outline-none animate-sheet-up sm:rounded-[32px] ${wide ? "sm:max-w-2xl" : "sm:max-w-lg"}`}
+        className={`flex max-h-[94dvh] w-full flex-col rounded-t-[32px] bg-ink shadow-2xl shadow-black/25 ring-1 ring-line-strong outline-none animate-sheet-up sm:rounded-[32px] ${wide ? "sm:max-w-2xl" : "sm:max-w-lg"}`}
       >
         <div aria-hidden className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-line-strong sm:hidden" />
         <header className="flex items-start gap-3 px-5 pb-3 pt-3 sm:pt-5">
@@ -368,15 +368,15 @@ export function Sheet({
 
 /* ------------------------------------------------------------------ brand + misc */
 
-/** Brand mark: a soft gradient orb (ember → lavender → blue) with a dark printer glyph. */
+/** Brand mark: a soft gradient orb (sun → pink → violet → blue) with a white printer glyph. */
 export function Logo({ className = "h-10 w-10" }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-grid shrink-0 place-items-center rounded-full shadow-lg shadow-black/30 ring-1 ring-white/30 ${className}`}
-      style={{ background: "radial-gradient(circle at 30% 24%, #ffd9a8 0%, #d7b8ff 38%, #8f7bff 68%, #4f6df5 100%)" }}
+      className={`inline-grid shrink-0 place-items-center rounded-full shadow-lg shadow-gold/30 ring-1 ring-white/60 ${className}`}
+      style={{ background: "radial-gradient(circle at 30% 24%, #ffd9a8 0%, #ff9fbf 36%, #9b8cff 66%, #2f8cff 100%)" }}
     >
-      <svg viewBox="0 0 24 24" className="h-1/2 w-1/2 text-midnight" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 24 24" className="h-1/2 w-1/2 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M7 9V3h10v6" />
         <rect x="3" y="9" width="18" height="8" rx="2" />
         <path d="M7 14h10v7H7z" />
@@ -412,7 +412,7 @@ export function Steps({ steps, current }: { steps: string[]; current: number }) 
           <li key={s} aria-current={on ? "step" : undefined} className="flex min-w-0 flex-1 items-center gap-2">
             <span
               className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs font-bold transition ${
-                done ? "bg-gold text-midnight" : on ? "bg-midnight text-gold ring-2 ring-gold" : "bg-midnight text-steel ring-1 ring-line"
+                done ? "bg-gold text-white" : on ? "bg-white text-gold ring-2 ring-gold" : "bg-midnight text-steel ring-1 ring-line"
               }`}
             >
               {done ? <Check aria-hidden className="h-4 w-4" /> : i + 1}

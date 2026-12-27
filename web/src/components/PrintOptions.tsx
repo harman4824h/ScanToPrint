@@ -139,7 +139,7 @@ export function PrintOptions({
                   }`}
                 >
                   <input type="radio" name="printer" className="sr-only" checked={on} onChange={() => setPrinterId(p.id)} />
-                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${on ? "bg-gold text-midnight" : "bg-ink text-gold"}`}>
+                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${on ? "bg-gold text-white" : "bg-ink text-gold"}`}>
                     <PrinterIcon aria-hidden className="h-5 w-5" />
                   </span>
                   <span className="min-w-0">
@@ -244,7 +244,7 @@ export function PrintOptions({
       })}
 
       <ErrorText error={error} />
-      <div className="flex items-center justify-between rounded-2xl bg-deep px-4 py-3.5 ring-1 ring-gold/20" aria-live="polite">
+      <div className="flex items-center justify-between rounded-2xl bg-ink px-4 py-3.5 ring-1 ring-gold/25" aria-live="polite">
         <div className="text-sm text-steel">
           {plan ? `${plan.total_sheets} sheet${plan.total_sheets === 1 ? "" : "s"}` : "Choose options"}
           {loading && <Spinner className="ml-2 inline h-3.5 w-3.5" label="Updating price" />}

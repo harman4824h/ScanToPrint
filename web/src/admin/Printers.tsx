@@ -65,7 +65,7 @@ export default function Printers() {
       {printers?.map((p) => (
         <Card key={p.id} as="section" className={`space-y-4 animate-rise ${p.is_active ? "" : "opacity-80"}`}>
           <div className="flex flex-wrap items-center gap-3">
-            <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${p.is_active ? "bg-gold text-midnight" : "bg-midnight text-steel ring-1 ring-line"}`}>
+            <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${p.is_active ? "bg-gold text-white" : "bg-midnight text-steel ring-1 ring-line"}`}>
               <Printer aria-hidden className="h-5 w-5" />
             </span>
             <div className="min-w-0 flex-1">

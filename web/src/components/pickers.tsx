@@ -8,8 +8,8 @@ import { createPortal } from "react-dom";
 import { Calendar, Check, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 const TRIGGER =
-  "relative flex min-h-11 w-full min-w-0 cursor-pointer items-center rounded-full border border-line-strong bg-midnight py-2.5 pl-4 pr-11 text-left text-base text-frost outline-none transition hover:border-gold/40 focus-visible:border-gold aria-expanded:border-gold disabled:cursor-not-allowed disabled:opacity-60";
-const MENU = "fixed z-[60] overflow-auto rounded-2xl bg-ink p-1.5 shadow-xl shadow-black/50 ring-1 ring-line-strong animate-fade-in";
+  "relative flex min-h-11 w-full min-w-0 cursor-pointer items-center rounded-full border border-line-strong bg-field py-2.5 pl-4 pr-11 text-left text-base text-frost shadow-[inset_0_1px_2px_rgba(20,30,60,0.08)] outline-none transition hover:border-gold/50 focus-visible:border-gold aria-expanded:border-gold disabled:cursor-not-allowed disabled:opacity-60";
+const MENU = "fixed z-[60] overflow-auto rounded-2xl bg-ink p-1.5 shadow-xl shadow-black/20 ring-1 ring-line-strong animate-fade-in";
 
 /** Places a fixed-position menu under (or, if there's no room, above) its trigger, and keeps it there. */
 function useAnchored(open: boolean, anchor: RefObject<HTMLElement | null>, menu: RefObject<HTMLElement | null>, onClose: () => void, matchWidth: boolean) {
@@ -381,7 +381,7 @@ export function DatePicker({
                           }}
                           className={`grid h-9 w-9 cursor-pointer place-items-center rounded-lg text-sm tabular-nums outline-none transition focus-visible:ring-2 focus-visible:ring-gold disabled:cursor-not-allowed disabled:opacity-30 ${
                             isSel
-                              ? "bg-gold font-semibold text-midnight"
+                              ? "bg-gold font-semibold text-white"
                               : isToday
                                 ? "text-gold ring-1 ring-gold/50 hover:bg-navy-hover"
                                 : inMonth

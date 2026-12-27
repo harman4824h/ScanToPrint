@@ -239,7 +239,7 @@ function UploadStep({
           onClick={() => fileInput.current?.click()}
           className="group flex w-full cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-gold/45 bg-ink px-4 py-8 text-center transition hover:border-gold hover:bg-navy-hover active:bg-navy-hover disabled:cursor-wait disabled:opacity-70"
         >
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gold text-midnight transition group-hover:scale-105">
+          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gold text-white shadow-lg shadow-gold/25 transition group-hover:scale-105">
             {files.length ? <Plus aria-hidden className="h-7 w-7" /> : <FileUp aria-hidden className="h-7 w-7" />}
           </span>
           <span className="mt-3 text-lg font-semibold">{files.length ? "Add more files" : "Choose files to print"}</span>
@@ -377,7 +377,7 @@ function ChoiceCard({
         primary ? "bg-navy-hover ring-gold/50 hover:ring-gold" : "bg-ink ring-line hover:ring-line-strong hover:bg-navy-hover"
       }`}
     >
-      <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${primary ? "bg-gold text-midnight" : "bg-midnight text-gold ring-1 ring-gold/30"}`}>
+      <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl ${primary ? "bg-gold text-white shadow-lg shadow-gold/25" : "bg-midnight text-gold ring-1 ring-gold/30"}`}>
         <Icon aria-hidden className="h-6 w-6" />
       </span>
       <span className="min-w-0 flex-1">
@@ -610,7 +610,7 @@ function StatusStep({
                       current && !["ready", "done"].includes(key)
                         ? "bg-midnight text-gold ring-2 ring-gold"
                         : done
-                          ? "bg-gold text-midnight"
+                          ? "bg-gold text-white"
                           : "bg-midnight text-steel ring-1 ring-line"
                     }`}
                   >

@@ -108,7 +108,7 @@ function Shell() {
               end={l.end}
               className={({ isActive }) =>
                 `group relative flex min-h-11 items-center gap-3 rounded-full px-4 text-sm font-medium transition ${
-                  isActive ? "bg-navy-hover text-frost ring-1 ring-line" : "text-frost/70 hover:bg-ink hover:text-frost"
+                  isActive ? "bg-navy-hover text-frost ring-1 ring-line" : "text-frost/75 hover:bg-ink hover:text-frost"
                 }`
               }
             >
@@ -150,7 +150,7 @@ function Shell() {
               end={l.end}
               className={({ isActive }) =>
                 `flex min-h-10 shrink-0 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition ${
-                  isActive ? "bg-gold text-midnight" : "text-frost/75 ring-1 ring-line hover:bg-ink"
+                  isActive ? "bg-gold text-white" : "text-frost/75 ring-1 ring-line hover:bg-ink"
                 }`
               }
             >

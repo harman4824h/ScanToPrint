@@ -3,26 +3,29 @@
 @import "@fontsource-variable/dm-sans";
 
 /*
- * "Chhaap" theme — dark liquid-glass look.
- * Deep plum-black page with soft warm/cool glows, raised panels with thin light rings,
- * pill buttons and chips, lavender accent. Use these tokens, never raw Tailwind colours.
+ * "Chhaap" theme — liquid glass, after rust-glass (MasterKPG/rust-glass).
+ * A bright sky-and-sunset wallpaper shows through frosted white panels. Dark text,
+ * blue accent for main actions, green switches, capsule shapes, soft shadows.
+ * Use these tokens, never raw Tailwind colours.
  */
 @theme {
   --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --color-midnight: #0b0912; /* main page background */
-  --color-ink: #191624; /* cards, panels, form fields */
-  --color-deep: #0e0c16; /* deepest areas: sidebar, overlays, loading */
-  --color-frost: #f5f2fc; /* main text and headings */
-  --color-steel: #a8a1bc; /* secondary text, labels, captions */
-  --color-gold: #b69aff; /* accent: buttons, links, highlights, logo */
-  --color-gold-soft: #d3c2ff; /* accent on hover */
-  --color-cobalt: #5b7cf0; /* "info" badge fill only, never text */
-  --color-mint: #5ee0a6; /* success: paid, ready, done */
-  --color-danger: #ff8a7d; /* errors and invalid fields */
-  --color-navy-hover: #272236; /* hover colour for raised cards */
-  --color-line: rgba(255, 255, 255, 0.09); /* thin dividers and borders */
-  --color-line-strong: rgba(255, 255, 255, 0.22); /* stronger and hovered borders */
+  --color-midnight: rgba(118, 130, 160, 0.16); /* recessed glass: tracks, chips, inner boxes */
+  --color-ink: rgba(255, 255, 255, 0.62); /* glass cards, panels, menus */
+  --color-deep: rgba(255, 255, 255, 0.42); /* sidebar, lighter glass */
+  --color-field: rgba(255, 255, 255, 0.5); /* text fields and pickers */
+  --color-shade: rgba(16, 22, 40, 0.32); /* dim behind sheets and dialogs */
+  --color-frost: #17171f; /* main text and headings */
+  --color-steel: #565a6b; /* secondary text, labels, captions */
+  --color-gold: #0b74f0; /* accent: buttons, links, highlights, logo */
+  --color-gold-soft: #2a86f7; /* accent on hover */
+  --color-cobalt: #2f7bf6; /* "info" badge fill only, never text */
+  --color-mint: #1aa34a; /* success: paid, ready, done, switches */
+  --color-danger: #e0352c; /* errors and invalid fields */
+  --color-navy-hover: rgba(255, 255, 255, 0.82); /* hover and selected glass */
+  --color-line: rgba(20, 24, 40, 0.1); /* thin dividers and borders */
+  --color-line-strong: rgba(20, 24, 40, 0.22); /* stronger and hovered borders */
 
   /* Motion: short, eased, and switched off for reduced-motion users (below). */
   --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -57,7 +60,7 @@
 }
 
 :root {
-  color-scheme: dark; /* native selects, checkboxes, scrollbars match */
+  color-scheme: light; /* native selects, checkboxes, scrollbars match */
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -69,13 +72,15 @@ body,
 
 body {
   min-height: 100dvh;
-  /* Soft colour glows behind the panels: warm ember, cool blue, violet and teal. */
-  background-color: var(--color-midnight);
+  /* Wallpaper behind the glass: blue sky at the top, warm sun and pink-violet at the bottom. */
+  background-color: #dbe7fb;
   background-image:
-    radial-gradient(52% 42% at 8% 0%, rgba(226, 122, 62, 0.32), transparent 70%),
-    radial-gradient(46% 42% at 96% 6%, rgba(84, 120, 255, 0.34), transparent 70%),
-    radial-gradient(52% 46% at 84% 98%, rgba(158, 108, 255, 0.28), transparent 72%),
-    radial-gradient(44% 40% at 8% 94%, rgba(52, 190, 170, 0.2), transparent 72%);
+    radial-gradient(46% 60% at 4% 0%, rgba(58, 134, 255, 0.78), transparent 66%),
+    radial-gradient(42% 52% at 50% -8%, rgba(170, 132, 255, 0.5), transparent 70%),
+    radial-gradient(44% 46% at 98% 6%, rgba(255, 176, 116, 0.82), transparent 68%),
+    radial-gradient(52% 56% at 88% 98%, rgba(255, 118, 168, 0.6), transparent 70%),
+    radial-gradient(48% 52% at 10% 98%, rgba(84, 196, 255, 0.58), transparent 70%),
+    linear-gradient(165deg, #c7dcfb 0%, #f4e3d7 48%, #ead3ea 100%);
   background-attachment: fixed;
   background-repeat: no-repeat;
   color: var(--color-frost);
@@ -84,15 +89,49 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Liquid glass: every token-filled surface frosts and blurs what is behind it. */
+.bg-ink,
+.bg-deep,
+.bg-field {
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+
+/* Cards float a little above the wallpaper, with a bright top edge like a glass rim. */
+.bg-ink {
+  box-shadow:
+    0 20px 44px -24px rgba(24, 38, 76, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.bg-deep {
+  box-shadow:
+    0 20px 44px -26px rgba(24, 38, 76, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Browsers without backdrop blur get plain, nearly solid panels instead. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bg-ink {
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+  .bg-deep {
+    background-color: rgba(255, 255, 255, 0.84);
+  }
+  .bg-field {
+    background-color: rgba(255, 255, 255, 0.86);
+  }
+}
+
 ::selection {
-  background: rgba(182, 154, 255, 0.35);
+  background: rgba(11, 116, 240, 0.22);
 }
 
 /* Visible keyboard focus everywhere (never removed without a replacement).
    Text fields show focus with their own accent border instead (see FIELD in ui.tsx),
    so they never get a second outline around the border. */
 :focus-visible {
-  outline: 2px solid rgba(182, 154, 255, 0.75);
+  outline: 2px solid rgba(11, 116, 240, 0.65);
   outline-offset: 2px;
 }
 input:focus-visible,
@@ -103,7 +142,7 @@ textarea:focus-visible {
 /* Browser autofill paints its own inset fill/border; keep the field's look. */
 input:-webkit-autofill {
   -webkit-text-fill-color: var(--color-frost);
-  -webkit-box-shadow: 0 0 0 1000px var(--color-midnight) inset;
+  -webkit-box-shadow: 0 0 0 1000px #eef2fb inset;
   caret-color: var(--color-frost);
 }
 
@@ -118,7 +157,7 @@ input:-webkit-autofill {
   }
 }
 
-/* Paper is white: print dark text on it and drop the dark backgrounds. */
+/* Paper is white: print dark text on it and drop the glass backgrounds. */
 @media print {
   :root {
     color-scheme: light;
@@ -126,5 +165,12 @@ input:-webkit-autofill {
   body {
     background: #fff;
     color: #000;
+  }
+  .bg-ink,
+  .bg-deep,
+  .bg-field {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
   }
 }
