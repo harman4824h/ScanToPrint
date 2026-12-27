@@ -92,7 +92,7 @@ function Shell() {
   return (
     <div className="flex min-h-dvh flex-col md:flex-row md:gap-3 md:p-3">
       {/* Desktop sidebar: a floating rounded glass panel */}
-      <aside className="sticky top-3 hidden h-[calc(100dvh-1.5rem)] w-64 shrink-0 flex-col overflow-hidden rounded-[28px] bg-deep ring-1 ring-line print:hidden md:flex">
+      <aside className="sticky top-3 hidden h-[calc(100dvh-1.5rem)] w-64 shrink-0 flex-col overflow-hidden rounded-[22px] bg-deep ring-1 ring-line print:hidden md:flex">
         <div className="flex items-center gap-3 px-5 py-6">
           <Logo className="h-11 w-11" />
           <div>

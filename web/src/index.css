@@ -1,155 +1,168 @@
 @import "tailwindcss";
-/* DM Sans, bundled with the app (no internet needed; the page's CSP only allows our own files). */
-@import "@fontsource-variable/dm-sans";
 
-/*
- * "QR-print" theme — liquid glass, after rust-glass (MasterKPG/rust-glass).
- * A bright sky-and-sunset wallpaper shows through frosted white panels. Dark text,
- * blue accent for main actions, green switches, capsule shapes, soft shadows.
- * Use these tokens, never raw Tailwind colours.
- */
+/* "QR-print" theme — Apple HIG style. Light + system-driven dark mode. */
+
 @theme {
-  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --color-midnight: rgba(118, 130, 160, 0.16); /* recessed glass: tracks, chips, inner boxes */
-  --color-ink: rgba(255, 255, 255, 0.62); /* glass cards, panels, menus */
-  --color-deep: rgba(255, 255, 255, 0.42); /* sidebar, lighter glass */
-  --color-field: rgba(255, 255, 255, 0.5); /* text fields and pickers */
-  --color-shade: rgba(16, 22, 40, 0.32); /* dim behind sheets and dialogs */
-  --color-frost: #17171f; /* main text and headings */
-  --color-steel: #565a6b; /* secondary text, labels, captions */
-  --color-gold: #0b74f0; /* accent: buttons, links, highlights, logo */
-  --color-gold-soft: #2a86f7; /* accent on hover */
-  --color-cobalt: #2f7bf6; /* "info" badge fill only, never text */
-  --color-mint: #1aa34a; /* success: paid, ready, done, switches */
-  --color-danger: #e0352c; /* errors and invalid fields */
-  --color-navy-hover: rgba(255, 255, 255, 0.82); /* hover and selected glass */
-  --color-line: rgba(20, 24, 40, 0.1); /* thin dividers and borders */
-  --color-line-strong: rgba(20, 24, 40, 0.22); /* stronger and hovered borders */
+  /* Map Tailwind tokens to the skill's variables so there is one source of truth. */
+  --color-midnight: var(--fill-2);
+  --color-ink: var(--bg-cell);
+  --color-deep: var(--bg-grouped);
+  --color-field: var(--fill-2);
+  --color-shade: rgba(0, 0, 0, 0.32);
+  --color-frost: var(--label);
+  --color-steel: var(--label-2);
+  --color-gold: var(--accent);
+  --color-gold-soft: var(--accent-text);
+  --color-cobalt: var(--accent);
+  --color-mint: var(--green);
+  --color-danger: var(--red);
+  --color-navy-hover: var(--fill);
+  --color-line: var(--separator);
+  --color-line-strong: rgba(60, 60, 67, 0.4);
+  --color-segment-selected: var(--segment-selected);
 
-  /* Motion: short, eased, and switched off for reduced-motion users (below). */
-  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-soft: cubic-bezier(0.32, 0.72, 0, 1);
   --animate-fade-in: fade-in 220ms var(--ease-out-soft) both;
   --animate-rise: rise 280ms var(--ease-out-soft) both;
   --animate-sheet-up: sheet-up 300ms var(--ease-out-soft) both;
   --animate-pop: pop 260ms var(--ease-out-soft) both;
 
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-  }
-  @keyframes sheet-up {
-    from {
-      transform: translateY(24px);
-      opacity: 0;
-    }
-  }
-  @keyframes pop {
-    from {
-      opacity: 0;
-      transform: scale(0.96);
-    }
-  }
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.96); } }
 }
 
+/* Skill tokens (light). */
 :root {
-  color-scheme: light; /* native selects, checkboxes, scrollbars match */
+  color-scheme: light dark;
   -webkit-tap-highlight-color: transparent;
+
+  --bg: #ffffff;
+  --bg-2: #f2f2f7;
+  --bg-grouped: #f2f2f7;
+  --bg-cell: #ffffff;
+  --bg-elevated: #f2f2f7;
+
+  --label: #000000;
+  --label-2: rgba(60, 60, 67, 0.73);
+  --label-3: rgba(60, 60, 67, 0.3);
+  --label-4: rgba(60, 60, 67, 0.18);
+  --placeholder: rgba(60, 60, 67, 0.76);
+  --separator: rgba(60, 60, 67, 0.29);
+
+  --fill: rgba(120, 120, 128, 0.2);
+  --fill-2: rgba(120, 120, 128, 0.12);
+  --switch-off: #e9e9eb;
+  --segment-selected: #ffffff;
+  --segment-track: rgba(118, 118, 128, 0.12);
+
+  --accent: #007aff;
+  --accent-fill: #0071ec;
+  --accent-text: #0062ce;
+  --red: #ff3b30;
+  --red-fill: #de332a;
+  --green: #34c759;
+  --orange: #ff9500;
+  --gray: #8e8e93;
+
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-highlight: rgba(255, 255, 255, 0.7);
 }
 
-html,
-body,
-#root {
-  min-height: 100%;
+/* System-driven dark mode: override only the skill variables. Tailwind tokens follow. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-shade: rgba(0, 0, 0, 0.5);
+    --color-line-strong: rgba(84, 84, 88, 0.8);
+
+    --bg: #000000;
+    --bg-2: #1c1c1e;
+    --bg-grouped: #000000;
+    --bg-cell: #1c1c1e;
+    --bg-elevated: #1c1c1e;
+
+    --label: #ffffff;
+    --label-2: rgba(235, 235, 245, 0.6);
+    --label-3: rgba(235, 235, 245, 0.3);
+    --label-4: rgba(235, 235, 245, 0.16);
+    --placeholder: rgba(235, 235, 245, 0.6);
+    --separator: rgba(84, 84, 88, 0.6);
+
+    --fill: rgba(120, 120, 128, 0.36);
+    --fill-2: rgba(120, 120, 128, 0.24);
+    --switch-off: #39393d;
+    --segment-selected: #636366;
+    --segment-track: rgba(118, 118, 128, 0.24);
+
+    --accent: #0a84ff;
+    --accent-fill: #0974df;
+    --accent-text: #3f9eff;
+    --red: #ff453a;
+    --red-fill: #d83b31;
+    --green: #30d158;
+    --orange: #ff9f0a;
+    --gray: #8e8e93;
+
+    --glass-bg: rgba(30, 30, 32, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-highlight: rgba(255, 255, 255, 0.12);
+  }
 }
+
+html, body, #root { min-height: 100%; }
 
 body {
   min-height: 100dvh;
-  /* Wallpaper behind the glass: blue sky at the top, warm sun and pink-violet at the bottom. */
-  background-color: #dbe7fb;
-  background-image:
-    radial-gradient(46% 60% at 4% 0%, rgba(58, 134, 255, 0.78), transparent 66%),
-    radial-gradient(42% 52% at 50% -8%, rgba(170, 132, 255, 0.5), transparent 70%),
-    radial-gradient(44% 46% at 98% 6%, rgba(255, 176, 116, 0.82), transparent 68%),
-    radial-gradient(52% 56% at 88% 98%, rgba(255, 118, 168, 0.6), transparent 70%),
-    radial-gradient(48% 52% at 10% 98%, rgba(84, 196, 255, 0.58), transparent 70%),
-    linear-gradient(165deg, #c7dcfb 0%, #f4e3d7 48%, #ead3ea 100%);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+  background-color: var(--bg-grouped);
   color: var(--color-frost);
   font-family: var(--font-sans);
   font-feature-settings: "ss01", "cv11";
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Liquid glass: every token-filled surface frosts and blurs what is behind it. */
-.bg-ink,
-.bg-deep,
-.bg-field {
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
-}
-
-/* Cards float a little above the wallpaper, with a bright top edge like a glass rim. */
-.bg-ink {
-  box-shadow:
-    0 20px 44px -24px rgba(24, 38, 76, 0.38),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
-}
-
+/* Liquid glass only on navigation surfaces. */
 .bg-deep {
-  box-shadow:
-    0 20px 44px -26px rgba(24, 38, 76, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  background-color: var(--glass-bg);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
-/* Browsers without backdrop blur get plain, nearly solid panels instead. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .bg-ink {
-    background-color: rgba(255, 255, 255, 0.9);
-  }
-  .bg-deep {
-    background-color: rgba(255, 255, 255, 0.84);
-  }
-  .bg-field {
-    background-color: rgba(255, 255, 255, 0.86);
-  }
+/* Cards and content surfaces stay solid. */
+.bg-ink {
+  background-color: var(--color-ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
-::selection {
-  background: rgba(11, 116, 240, 0.22);
+.bg-field {
+  background-color: var(--color-field);
 }
 
-/* Visible keyboard focus everywhere (never removed without a replacement).
-   Text fields show focus with their own accent border instead (see FIELD in ui.tsx),
-   so they never get a second outline around the border. */
+::selection { background: rgba(0, 122, 255, 0.22); }
+
 :focus-visible {
-  outline: 2px solid rgba(11, 116, 240, 0.65);
+  outline: 3px solid var(--color-gold);
   outline-offset: 2px;
 }
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: none;
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 0;
 }
-/* Browser autofill paints its own inset fill/border; keep the field's look. */
+
 input:-webkit-autofill {
   -webkit-text-fill-color: var(--color-frost);
-  -webkit-box-shadow: 0 0 0 1000px #eef2fb inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-grouped) inset;
   caret-color: var(--color-frost);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  ::before,
-  ::after {
+  *, ::before, ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -157,20 +170,18 @@ input:-webkit-autofill {
   }
 }
 
-/* Paper is white: print dark text on it and drop the glass backgrounds. */
-@media print {
-  :root {
-    color-scheme: light;
-  }
-  body {
-    background: #fff;
-    color: #000;
-  }
-  .bg-ink,
-  .bg-deep,
-  .bg-field {
+@media (prefers-reduced-transparency: reduce) {
+  .bg-deep {
+    background-color: var(--bg-elevated);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+    border-color: var(--separator);
     box-shadow: none;
   }
+}
+
+@media print {
+  :root { color-scheme: light; }
+  body { background: #fff; color: #000; }
+  .bg-ink, .bg-deep, .bg-field { backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
 }

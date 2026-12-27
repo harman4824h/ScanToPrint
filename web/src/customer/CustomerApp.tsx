@@ -109,7 +109,7 @@ export default function CustomerApp() {
 
   return (
     <div className="mx-auto min-h-dvh max-w-lg px-4 pb-[max(4rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))]">
-            <header className="flex items-center gap-3 rounded-[28px] bg-ink px-4 py-3 ring-1 ring-line animate-fade-in">
+            <header className="flex items-center gap-3 rounded-[22px] bg-ink px-4 py-3 ring-1 ring-line animate-fade-in">
         <Logo className="h-12 w-12" />
         <div className="min-w-0 flex-1">
           <div className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold">QR-print</div>

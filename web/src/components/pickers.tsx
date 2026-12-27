@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import { Calendar, Check, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 const TRIGGER =
-  "relative flex min-h-11 w-full min-w-0 cursor-pointer items-center rounded-full border border-line-strong bg-field py-2.5 pl-4 pr-11 text-left text-base text-frost shadow-[inset_0_1px_2px_rgba(20,30,60,0.08)] outline-none transition hover:border-gold/50 focus-visible:border-gold aria-expanded:border-gold disabled:cursor-not-allowed disabled:opacity-60";
+  "relative flex min-h-11 w-full min-w-0 cursor-pointer items-center rounded-[14px] border-0 bg-field py-2.5 pl-4 pr-11 text-left text-base text-frost outline-none transition hover:border-gold/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold aria-expanded:border-gold disabled:cursor-not-allowed disabled:opacity-60";
 const MENU = "fixed z-[60] overflow-auto rounded-2xl bg-ink p-1.5 shadow-xl shadow-black/20 ring-1 ring-line-strong animate-fade-in";
 
 /** Places a fixed-position menu under (or, if there's no room, above) its trigger, and keeps it there. */

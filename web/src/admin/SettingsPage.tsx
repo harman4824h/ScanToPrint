@@ -197,7 +197,7 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
       className="grid h-11 w-14 cursor-pointer place-items-center rounded-xl transition hover:bg-navy-hover"
     >
       <span className={`relative inline-flex h-6 w-11 rounded-full transition ${checked ? "bg-gold" : "bg-line-strong"}`}>
-        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-frost transition-[left] ${checked ? "left-[22px]" : "left-0.5"}`} />
+        <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-[left] ${checked ? "left-[22px]" : "left-0.5"}`} />
       </span>
     </button>
   );

@@ -14,16 +14,16 @@ type Size = "sm" | "md" | "lg";
 
 const VARIANT: Record<Variant, string> = {
   primary:
-    "bg-gold text-white shadow-lg shadow-gold/25 hover:bg-gold-soft active:bg-gold disabled:bg-navy-hover disabled:text-steel disabled:shadow-none",
+    "bg-gold text-white hover:bg-gold-soft active:opacity-85 disabled:bg-navy-hover disabled:text-steel disabled:shadow-none",
   secondary:
-    "bg-ink text-frost ring-1 ring-inset ring-line-strong hover:bg-navy-hover hover:ring-gold/40 active:bg-navy-hover disabled:text-steel disabled:ring-line",
+    "bg-ink text-frost ring-1 ring-inset ring-line-strong hover:bg-navy-hover active:bg-navy-hover disabled:text-steel disabled:ring-line",
   danger: "bg-danger/10 text-danger ring-1 ring-inset ring-danger/40 hover:bg-danger/20 active:bg-danger/25 disabled:opacity-50",
   ghost: "text-gold hover:bg-midnight active:bg-midnight disabled:text-steel",
 };
 const SIZE: Record<Size, string> = {
-  sm: "min-h-9 px-4 text-sm gap-1.5 rounded-full",
-  md: "min-h-11 px-5 text-sm gap-2 rounded-full",
-  lg: "min-h-14 px-6 text-base gap-2.5 rounded-full",
+  sm: "min-h-9 px-4 text-sm gap-1.5 rounded-[10px]",
+  md: "min-h-11 px-5 text-sm gap-2 rounded-[14px]",
+  lg: "min-h-14 px-6 text-base gap-2.5 rounded-[14px]",
 };
 
 export function Button({
@@ -70,7 +70,7 @@ export function IconButton({
 /* ------------------------------------------------------------------ surfaces */
 
 export function Card({ children, className = "", as: Tag = "div" }: { children: ReactNode; className?: string; as?: "div" | "section" | "article" }) {
-  return <Tag className={`rounded-[28px] bg-ink p-5 ring-1 ring-line ${className}`}>{children}</Tag>;
+  return <Tag className={`rounded-[22px] bg-ink p-4 ring-1 ring-line ${className}`}>{children}</Tag>;
 }
 
 export function PageHeader({ title, description, actions, icon: Icon }: { title: string; description?: ReactNode; actions?: ReactNode; icon?: LucideIcon }) {
@@ -94,7 +94,7 @@ export function PageHeader({ title, description, actions, icon: Icon }: { title:
 
 export function EmptyState({ icon: Icon, title, children, action }: { icon: LucideIcon; title: string; children?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center rounded-[28px] border border-dashed border-line-strong bg-ink px-6 py-14 text-center animate-fade-in">
+    <div className="flex flex-col items-center rounded-[22px] border border-dashed border-line-strong bg-ink px-6 py-14 text-center animate-fade-in">
       <span className="grid h-14 w-14 place-items-center rounded-full bg-gold/15 text-gold ring-1 ring-gold/30">
         <Icon aria-hidden className="h-6 w-6" />
       </span>
@@ -128,14 +128,14 @@ export function Field({ label, hint, error, required, children, className = "" }
 }
 
 const FIELD =
-  "w-full min-w-0 rounded-full border border-line-strong bg-field px-4 text-base text-frost shadow-[inset_0_1px_2px_rgba(20,30,60,0.08)] outline-none transition placeholder:text-steel/70 hover:border-gold/50 focus:border-gold aria-[invalid=true]:border-danger disabled:opacity-60";
+  "w-full min-w-0 rounded-[14px] border-0 bg-field px-4 text-base text-frost outline-none transition placeholder:text-steel focus:outline focus:outline-2 focus:outline-gold aria-[invalid=true]:outline-danger disabled:opacity-60";
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={`${FIELD} min-h-11 rounded-full py-2.5 ${props.className ?? ""}`} />;
+  return <input {...props} className={`${FIELD} min-h-11 py-2.5 ${props.className ?? ""}`} />;
 }
 
 export function Textarea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea {...props} className={`${FIELD} min-h-24 rounded-2xl py-3 ${props.className ?? ""}`} />;
+  return <textarea {...props} className={`${FIELD} min-h-24 py-3 ${props.className ?? ""}`} />;
 }
 
 /** Radio group styled as a segmented control. Disabled options stay visible with a reason. */
@@ -156,17 +156,17 @@ export function Segmented<T extends string>({
   return (
     <fieldset className={className}>
       <legend className="mb-1.5 text-xs font-medium uppercase tracking-wider text-steel">{label}</legend>
-      <div className="grid auto-cols-fr grid-flow-col gap-1 rounded-full bg-midnight p-1 ring-1 ring-inset ring-line">
+      <div className="grid auto-cols-fr grid-flow-col gap-0.5 rounded-[9px] bg-midnight p-0.5 ring-1 ring-inset ring-line">
         {options.map((o) => {
           const on = o.value === value;
           return (
             <label
               key={o.value}
-              className={`relative flex min-h-10 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium transition ${
+              className={                `relative flex min-h-10 items-center justify-center gap-1.5 rounded-[7px] px-3 text-sm font-medium transition ${
                 o.disabled
                   ? "cursor-not-allowed text-steel/50"
                   : on
-                    ? "cursor-pointer bg-white text-frost shadow-sm"
+                    ? "cursor-pointer bg-segment-selected text-frost shadow-sm"
                     : "cursor-pointer text-frost/80 hover:bg-navy-hover hover:text-frost"
               } has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gold/70`}
             >
@@ -350,7 +350,7 @@ export function Sheet({
         aria-labelledby={titleId}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className={`flex max-h-[94dvh] w-full flex-col rounded-t-[32px] bg-ink shadow-2xl shadow-black/25 ring-1 ring-line-strong outline-none animate-sheet-up sm:rounded-[32px] ${wide ? "sm:max-w-2xl" : "sm:max-w-lg"}`}
+        className={`flex max-h-[94dvh] w-full flex-col rounded-t-[22px] bg-ink shadow-2xl shadow-black/25 ring-1 ring-line-strong outline-none animate-sheet-up sm:rounded-[22px] ${wide ? "sm:max-w-2xl" : "sm:max-w-lg"}`}
       >
         <div aria-hidden className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-line-strong sm:hidden" />
         <header className="flex items-start gap-3 px-5 pb-3 pt-3 sm:pt-5">
@@ -374,7 +374,7 @@ export function Logo({ className = "h-10 w-10" }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-grid shrink-0 place-items-center rounded-[24%] bg-white/85 p-[11%] shadow-lg shadow-gold/20 ring-1 ring-white/70 ${className}`}
+      className={`inline-grid shrink-0 place-items-center rounded-[22%] bg-white p-[11%] shadow-sm ring-1 ring-line ${className}`}
     >
       <img src={markUrl} alt="" draggable={false} className="h-full w-full object-contain" />
     </span>
