@@ -1,0 +1,41 @@
+name: Build Windows installer
+
+# Manual build of the Chhaap Windows installer. The .exe is uploaded as a
+# workflow artifact (Actions run page -> Artifacts). Nothing is published.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Rust (version from rust-toolchain.toml)
+        run: rustup toolchain install
+
+      - uses: Swatinem/rust-cache@v2
+
+      - run: npm ci
+
+      - name: Fetch SumatraPDF sidecar
+        shell: pwsh
+        run: ./scripts/fetch-sumatra.ps1
+
+      # No updater signing key on this fork, so skip the signed update files.
+      - name: Build installer
+        run: npm run tauri build -- --config src-tauri/tauri.installer.conf.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chhaap-windows-installer
+          path: src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error

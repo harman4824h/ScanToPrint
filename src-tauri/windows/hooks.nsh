@@ -2,8 +2,8 @@
 
 !macro NSIS_HOOK_POSTINSTALL
   ; Let phones on the shop Wi-Fi reach the portal (port 8080, Private + Domain networks only).
-  nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="ScanToPrint"'
-  nsExec::ExecToLog 'netsh advfirewall firewall add rule name="ScanToPrint" dir=in action=allow protocol=TCP localport=8080 profile=private,domain'
+  nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="Chhaap"'
+  nsExec::ExecToLog 'netsh advfirewall firewall add rule name="Chhaap" dir=in action=allow protocol=TCP localport=8080 profile=private,domain'
 
   ; Shared data folder. Grant the local Users group (SID S-1-5-32-545, language-independent)
   ; modify rights so the app works when started by a non-admin account.
@@ -13,6 +13,6 @@
 !macroend
 
 !macro NSIS_HOOK_PREUNINSTALL
-  nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="ScanToPrint"'
+  nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="Chhaap"'
   ; %ProgramData%\ScanToPrint (customer files, database) is intentionally kept.
 !macroend

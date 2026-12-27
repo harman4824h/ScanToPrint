@@ -15,14 +15,14 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
         autostart_on,
         None::<&str>,
     )?;
-    let quit = MenuItem::with_id(app, "quit", "Quit ScanToPrint", true, None::<&str>)?;
+    let quit = MenuItem::with_id(app, "quit", "Quit Chhaap", true, None::<&str>)?;
     let sep = PredefinedMenuItem::separator(app)?;
     let menu = Menu::with_items(app, &[&open, &qr, &autostart, &sep, &quit])?;
 
     let autostart_item = autostart.clone();
     TrayIconBuilder::with_id("main")
         .icon(app.default_window_icon().cloned().expect("app icon"))
-        .tooltip("ScanToPrint — accepting print jobs")
+        .tooltip("Chhaap — accepting print jobs")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(move |app, event| match event.id.as_ref() {
@@ -57,6 +57,6 @@ pub fn create(app: &AppHandle) -> tauri::Result<()> {
 /// Shown when the server can't start (e.g. port 8080 used by another program).
 pub fn set_error(app: &AppHandle, msg: &str) {
     if let Some(tray) = app.tray_by_id("main") {
-        let _ = tray.set_tooltip(Some(format!("ScanToPrint — NOT RUNNING: {msg}")));
+        let _ = tray.set_tooltip(Some(format!("Chhaap — NOT RUNNING: {msg}")));
     }
 }
