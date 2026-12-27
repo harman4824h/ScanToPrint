@@ -12,7 +12,7 @@ import JobDetail from "./JobDetail";
 import Printers from "./Printers";
 import History from "./History";
 import QrPoster from "./QrPoster";
-import UpdateBanner, { VersionInfo } from "./UpdateBanner";
+import { VersionInfo } from "./UpdateBanner";
 
 interface AuthCtx {
   user: User;
@@ -162,7 +162,6 @@ function Shell() {
       </header>
 
       <div className="min-w-0 flex-1">
-        <UpdateBanner isOwner={user.role === "owner"} />
         <main className="p-4 sm:p-6 lg:p-8 print:p-0">
           <Routes>
             <Route index element={<Queue />} />

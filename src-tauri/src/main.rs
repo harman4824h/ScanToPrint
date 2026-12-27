@@ -2,7 +2,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod tray;
-mod updater;
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -19,7 +18,7 @@ const MINIMIZED_ARG: &str = "--minimized";
 fn main() {
     let mut config = Config::from_env();
     let _log_guard = init_logging(&config.data_dir);
-    let bridge = Arc::new(UpdateBridge::new(true));
+    let bridge = Arc::new(UpdateBridge::new(false));
     config.updates = bridge.clone();
     let port = config.bind.port();
     let start_minimized = std::env::args().any(|a| a == MINIMIZED_ARG);
@@ -33,7 +32,6 @@ fn main() {
             MacosLauncher::LaunchAgent,
             Some(vec![MINIMIZED_ARG]),
         ))
-        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(AppPort(port))
         .setup(move |app| {
             let data_dir = config.data_dir.clone();
@@ -49,7 +47,6 @@ fn main() {
 
             enable_autostart_on_first_run(app.handle(), &data_dir);
             tray::create(app.handle())?;
-            updater::start(app.handle().clone(), bridge.clone());
 
             if !start_minimized {
                 let handle = app.handle().clone();
