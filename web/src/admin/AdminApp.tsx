@@ -96,7 +96,7 @@ function Shell() {
         <div className="flex items-center gap-3 px-5 py-6">
           <Logo className="h-11 w-11" />
           <div>
-            <div className="text-lg font-extrabold tracking-tight">Chhaap</div>
+            <div className="text-lg font-extrabold tracking-tight">QR-print</div>
             <div className="text-xs text-steel">Shop dashboard</div>
           </div>
         </div>
@@ -137,7 +137,7 @@ function Shell() {
         <div className="flex items-center gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2">
           <Logo className="h-9 w-9" />
           <div className="min-w-0 flex-1">
-            <div className="truncate font-extrabold tracking-tight">Chhaap</div>
+            <div className="truncate font-extrabold tracking-tight">QR-print</div>
             <div className="text-[11px] tabular-nums text-steel">Version {__APP_VERSION__}</div>
           </div>
           <IconButton icon={LogOut} label="Log out" onClick={logout} />

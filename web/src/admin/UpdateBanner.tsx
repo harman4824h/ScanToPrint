@@ -43,7 +43,7 @@ export default function UpdateBanner({ isOwner }: { isOwner: boolean }) {
     <div role="status" className="mb-3 flex flex-wrap items-center gap-3 rounded-full bg-ink px-5 py-2.5 text-sm ring-1 ring-gold/30 sm:px-6 print:hidden">
       {working ? (
         <span className="inline-flex items-center gap-2">
-          <Loader2 aria-hidden className="h-4 w-4 animate-spin text-gold" /> Installing Chhaap {info.available}. The app will restart in a moment.
+          <Loader2 aria-hidden className="h-4 w-4 animate-spin text-gold" /> Installing QR-print {info.available}. The app will restart in a moment.
         </span>
       ) : info.state === "error" ? (
         <span className="inline-flex items-center gap-2 text-danger">
@@ -53,7 +53,7 @@ export default function UpdateBanner({ isOwner }: { isOwner: boolean }) {
         <>
           <ArrowUpCircle aria-hidden className="h-4 w-4 text-gold" />
           <span>
-            <b className="text-gold">Chhaap {info.available}</b> is available <span className="text-steel">(you have {info.current})</span>
+            <b className="text-gold">QR-print {info.available}</b> is available <span className="text-steel">(you have {info.current})</span>
           </span>
           {isOwner ? (
             <Button

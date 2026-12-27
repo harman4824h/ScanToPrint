@@ -1,6 +1,6 @@
 name: Build Windows installer
 
-# Manual build of the Chhaap Windows installer. The .exe is uploaded as a
+# Manual build of the QR-print Windows installer. The .exe is uploaded as a
 # workflow artifact (Actions run page -> Artifacts). Nothing is published.
 on:
   workflow_dispatch:

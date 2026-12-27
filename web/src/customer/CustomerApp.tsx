@@ -112,7 +112,7 @@ export default function CustomerApp() {
             <header className="flex items-center gap-3 rounded-[28px] bg-ink px-4 py-3 ring-1 ring-line animate-fade-in">
         <Logo className="h-12 w-12" />
         <div className="min-w-0 flex-1">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold">Chhaap</div>
+          <div className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold">QR-print</div>
           <h1 className="truncate text-2xl font-extrabold tracking-tight">{shop?.shop_name ?? " "}</h1>
         </div>
       </header>
@@ -141,7 +141,7 @@ export default function CustomerApp() {
         <ShieldCheck aria-hidden className="h-3.5 w-3.5 text-gold" />
         Your files go only to this shop's computer and are deleted automatically.
       </p>
-      <p className="mt-2 text-center text-[11px] tabular-nums text-steel/70">Chhaap {__APP_VERSION__}</p>
+      <p className="mt-2 text-center text-[11px] tabular-nums text-steel/70">QR-print {__APP_VERSION__}</p>
     </div>
   );
 }

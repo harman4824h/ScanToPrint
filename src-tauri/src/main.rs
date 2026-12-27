@@ -68,7 +68,7 @@ fn main() {
             }
         })
         .build(tauri::generate_context!())
-        .expect("error while building Chhaap")
+        .expect("error while building QR-print")
         .run(|_app, event| {
             // No windows open must not quit the app; only the tray "Quit" does (exit code set).
             if let RunEvent::ExitRequested { api, code, .. } = event
@@ -113,7 +113,7 @@ pub fn open_path(app: &AppHandle, path: &str) {
     }
     let Ok(parsed) = url.parse() else { return };
     if let Err(e) = WebviewWindowBuilder::new(app, MAIN_WINDOW, WebviewUrl::External(parsed))
-        .title("Chhaap")
+        .title("QR-print")
         .inner_size(1280.0, 820.0)
         .min_inner_size(900.0, 600.0)
         .build()

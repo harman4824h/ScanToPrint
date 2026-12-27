@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Chhaap",
+  "productName": "QR-print",
   "version": "0.1.14",
   "identifier": "com.mkmanishkandel.scantoprint",
   "build": {
