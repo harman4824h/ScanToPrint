@@ -21,9 +21,17 @@ This is a fork of [ScanToPrint](https://github.com/mk-manishkandel/ScanToPrint) 
 
 - **Name:** the app is now called **QR-print** (installer, window, tray icon and every screen).
 - **Logo:** a new blue eye logo, made by Prismatik Studios. It is the app icon, the installer icon, the browser tab icon and the mark on every screen.
-- **Look:** a light liquid-glass style, after [rust-glass](https://github.com/MasterKPG/rust-glass). A sky-and-sunset wallpaper shows through frosted white panels. Text is dark, the accent is blue, and switches are green. Cards, buttons and fields are capsules or big rounded shapes.
+- **Look:** an Apple-style light and dark theme. It follows the system colour scheme (no toggle in the app). Cards, buttons and fields use rounded corners; the accent is blue and switches are green. See the screenshots below.
 - **Installer:** GitHub Actions builds the Windows installer with the new icons. See [Build and publish the installer](#build-and-publish-the-installer-this-fork).
 - **Updates:** auto-update is off. This fork does not have the update signing key, so the app never installs updates from the original repo.
+
+## Screenshots
+
+Light mode (left) and dark mode (right). The theme follows the system setting; there is no app toggle.
+
+| Light | Dark |
+|---|---|
+| ![Light mode](docs/screenshots/light.png) | ![Dark mode](docs/screenshots/dark.png) |
 
 ## Why
 
@@ -92,7 +100,6 @@ Already installed an older build called "Chhaap"? Uninstall it first, then run t
 | Word/Excel files say "can't convert" | Install Microsoft Office or LibreOffice, then click **Retry convert** on the job. |
 | A print failed | Check the printer is on and has paper, then use **Print…** on the job again. |
 | Tray tooltip says "NOT RUNNING" | Another program is using port 8080. Close it and restart QR-print. |
-| The glass panels look odd on the shop PC | Large blurred panels can show grey-green patches on some Windows graphics drivers. Check the look on your PC. |
 | Anything else | Logs are in `C:\ProgramData\ScanToPrint\logs`. [Open an issue](https://github.com/harman4824h/ScanToPrint/issues/new/choose) and attach them. |
 
 ---
