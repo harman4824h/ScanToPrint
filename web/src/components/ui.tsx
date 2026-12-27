@@ -5,6 +5,7 @@ import {
 import {
   AlertCircle, Check, File, FileImage, FileSpreadsheet, FileText, Loader2, Minus, Plus, Presentation, X, type LucideIcon,
 } from "lucide-react";
+import markUrl from "../assets/chhaap-mark.svg";
 
 /* ------------------------------------------------------------------ buttons */
 
@@ -368,19 +369,14 @@ export function Sheet({
 
 /* ------------------------------------------------------------------ brand + misc */
 
-/** Brand mark: a soft gradient orb (sun → pink → violet → blue) with a white printer glyph. */
+/** Brand mark: the blue eye logo on a frosted white tile, like the app icon. */
 export function Logo({ className = "h-10 w-10" }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-grid shrink-0 place-items-center rounded-full shadow-lg shadow-gold/30 ring-1 ring-white/60 ${className}`}
-      style={{ background: "radial-gradient(circle at 30% 24%, #ffd9a8 0%, #ff9fbf 36%, #9b8cff 66%, #2f8cff 100%)" }}
+      className={`inline-grid shrink-0 place-items-center rounded-[24%] bg-white/85 p-[11%] shadow-lg shadow-gold/20 ring-1 ring-white/70 ${className}`}
     >
-      <svg viewBox="0 0 24 24" className="h-1/2 w-1/2 text-white" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M7 9V3h10v6" />
-        <rect x="3" y="9" width="18" height="8" rx="2" />
-        <path d="M7 14h10v7H7z" />
-      </svg>
+      <img src={markUrl} alt="" draggable={false} className="h-full w-full object-contain" />
     </span>
   );
 }
