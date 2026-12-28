@@ -79,7 +79,7 @@ The data folder is still named `C:\ProgramData\ScanToPrint`, so jobs, settings a
 1. Download **`QR-print_x.y.z_x64-setup.exe`** from the [latest release](https://github.com/harman4824h/ScanToPrint/releases/latest).
 2. Run it. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**. The installer isn't code-signed yet; this is expected.
 3. The installer asks for admin rights. It installs QR-print for all users of the PC and adds a firewall rule named **QR-print** for port 8080, so phones on the shop Wi-Fi can open the page.
-4. Open QR-print and follow the setup: shop name and owner password.
+4. Open QR-print. On the first run it asks for the shop name and an owner password. That password is your login.
 5. Go to **Printers → Scan for printers**, then turn on your printers. Pick the options each printer can do (colour, both sides, paper sizes). For example, the Epson L3210 prints one side at a time, so leave double-sided off.
 6. For Word/Excel/PowerPoint files the app uses **Microsoft Office** if it's installed on the PC. If not, install the free [LibreOffice](https://www.libreoffice.org/download/). PDFs and photos work without either. Choose which file types customers may send or print themselves in **Settings → File types**.
 7. In your Wi-Fi router, **reserve a fixed IP address** for this PC, so the QR code keeps working.
@@ -100,6 +100,7 @@ Already installed an older build called "Chhaap"? Uninstall it first, then run t
 | Word/Excel files say "can't convert" | Install Microsoft Office or LibreOffice, then click **Retry convert** on the job. |
 | A print failed | Check the printer is on and has paper, then use **Print…** on the job again. |
 | Tray tooltip says "NOT RUNNING" | Another program is using port 8080. Close it and restart QR-print. |
+| Stuck at the login screen after upgrading | The PC still has data from an older install, so first-run setup is skipped. Rename `C:\ProgramData\ScanToPrint` to `ScanToPrint.bak`, restart QR-print, and complete the new setup. Your old jobs stay in the `.bak` folder. |
 | Anything else | Logs are in `C:\ProgramData\ScanToPrint\logs`. [Open an issue](https://github.com/harman4824h/ScanToPrint/issues/new/choose) and attach them. |
 
 ---
